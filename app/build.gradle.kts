@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.example.datossinmvvm1"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.datossinmvvm1"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -41,7 +41,7 @@ android {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        kotlinCompilerExtensionVersion = "1.5.11"
     }
     packaging {
         resources {
@@ -50,12 +50,14 @@ android {
     }
 }
 
-val room_version = "2.8.4"
+val room_version = "2.6.1"
 
 dependencies {
+    val room_version = "2.6.1" // O usa libs.versions.room.get()
     implementation("androidx.room:room-runtime:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     kapt("androidx.room:room-compiler:$room_version")
+    implementation(libs.androidx.foundation.layout.android)
 
 
     implementation(libs.androidx.core.ktx)
